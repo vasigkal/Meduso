@@ -1,0 +1,371 @@
+.home {
+  padding: 64px 24px;
+}
+
+.home-hero {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 250px 32px 64px;
+  text-align: center;
+}
+
+.home-eyebrow {
+  margin: 0 0 16px;
+  color: #a63b24;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.home-hero h1 {
+  margin: 0;
+  color: #191914;
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.1;
+}
+
+.home-description {
+  max-width: 480px;
+  margin: 24px auto 20px;
+  color: var(--brand-rust);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.home-button {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 2px solid #000;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--brand-rust);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.home-button:hover {
+  background: #fff5f1;
+}
+
+.home-button:focus-visible {
+  outline: 3px solid #191914;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .home {
+    padding: 32px 16px;
+  }
+
+  .home-hero {
+    padding: 48px 0 32px;
+  }
+}
+
+.home-accent {
+  color: var(--brand-rust);
+  font-weight: 700;
+}
+
+.home-hero {
+  position: relative;
+  max-width: none;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-hero-images {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-hero-images img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-hero-bag {
+  width: clamp(110px, 16vw, 230px);
+  top: -4%;
+  left: 7%;
+  transform: rotate(-18deg);
+}
+
+.home-hero-mug {
+  width: clamp(85px, 10vw, 150px);
+  top: 2%;
+  right: 24%;
+  transform: rotate(12deg);
+}
+
+.home-hero-cushions {
+  width: clamp(110px, 16vw, 220px);
+  right: -2%;
+  bottom: 10%;
+  transform: rotate(15deg);
+}
+
+.home-hero-scrunchie {
+  width: clamp(75px, 9vw, 135px);
+  bottom: 12%;
+  left: 18%;
+  transform: rotate(-12deg);
+}
+
+.home-hero-pouch {
+  width: clamp(90px, 12vw, 175px);
+  bottom: -5%;
+  left: 48%;
+  transform: rotate(18deg);
+}
+
+@media (max-width: 600px) {
+  .home-hero-images .home-hero-cushions,
+  .home-hero-images .home-hero-scrunchie {
+    display: none;
+  }
+
+  .home-hero-bag {
+    top: 0;
+    left: 0;
+    width: 80px;
+  }
+
+  .home-hero-mug {
+    top: 0;
+    right: 0;
+    width: 64px;
+  }
+
+  .home-hero-pouch {
+    bottom: 4%;
+    left: 10%;
+  }
+}
+
+.home-hero-earrings-blue {
+  width: clamp(56px, 6vw, 110px);
+  top: 16%;
+  left: 28%;
+  transform: rotate(-14deg);
+}
+
+.home-hero-earrings-yellow {
+  width: clamp(56px, 6vw, 110px);
+  bottom: 12%;
+  right: 24%;
+  transform: rotate(12deg);
+}
+
+@media (max-width: 600px) {
+  .home-hero-earrings-blue {
+    top: 22%;
+    left: 12%;
+    width: 48px;
+  }
+
+  .home-hero-earrings-yellow {
+    bottom: 12%;
+    right: 10%;
+    width: 48px;
+  }
+}
+
+.home-hero-images img {
+  scale: 1.5;
+}
+
+.home-hero-earrings-blue {
+  left: 32%; /* πριν 28% */
+}
+
+.home-hero {
+  padding-bottom: 160px;
+}
+
+.home-hero-pouch {
+  bottom: 4%; /* πριν -5% */
+  left: 56%;
+  transform-origin: bottom center;
+}
+
+@media (max-width: 600px) {
+  .home-hero-earrings-blue {
+    left: 16%; /* πριν 12% */
+  }
+
+  .home-hero {
+    padding-bottom: 96px;
+  }
+
+  .home-hero-pouch {
+    left: 12%;
+  }
+}
+
+@media (min-width: 601px) {
+  .home-hero {
+    padding-bottom: 320px; /* πριν 160px */
+  }
+
+  .home-hero-earrings-blue {
+    left: 38%; /* πριν 32% */
+  }
+
+  .home-hero-scrunchie {
+    left: 19%;
+    bottom: 8%;
+  }
+
+  .home-hero-pouch {
+    left: 51%;
+    bottom: 5%;
+  }
+
+  .home-hero-earrings-yellow {
+    right: 22%;
+    bottom: 22%;
+  }
+}
+
+.home {
+  padding-top: 0;
+}
+
+.home-hero {
+  padding-top: 208px; /* 144px του hero + 64px του home */
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    padding-top: 128px; /* 96px του hero + 32px του home */
+  }
+}
+
+.home-description {
+  max-width: 320px;
+  text-wrap: balance;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 601px) {
+  .home-hero {
+    padding-top: 328px; /* πριν 208px */
+    padding-bottom: 500px; /* πριν 320px */
+  }
+
+  .home-hero-earrings-blue {
+    left: 44%; /* πριν 38% */
+  }
+
+  .home-hero-cushions {
+    bottom: 30%;
+  }
+
+  .home-hero-earrings-yellow {
+    right: 20%;
+    bottom: 22%;
+  }
+
+  .home-hero-scrunchie {
+    bottom: 13%;
+  }
+
+  .home-hero-pouch {
+    left: 53%;
+    bottom: 4%;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+    padding-top: 176px;
+    padding-bottom: 160px;
+  }
+
+  .home-hero-earrings-blue {
+    left: 24%;
+  }
+}
+
+.home {
+  padding-inline: 0;
+}
+
+@media (min-width: 601px) {
+  .home-hero-cushions {
+    bottom: 25%; /* πριν 30% */
+  }
+
+  .home-hero-earrings-yellow {
+    top: 372px;
+    bottom: auto;
+    translate: 0 -50%;
+  }
+
+  .home-hero-scrunchie {
+    left: 22%; /* πριν 19% */
+    bottom: 17%; /* πριν 13% */
+  }
+}
+
+.home-hero-green-pouch {
+  width: clamp(110px, 14vw, 200px);
+  left: -2%;
+  bottom: 23%;
+  transform: rotate(-15deg);
+}
+
+@media (max-width: 600px) {
+  .home-hero-images .home-hero-green-pouch {
+    display: none;
+  }
+}
+
+.home-hero-content {
+  translate: 0 24px;
+  text-align: center;
+}
+
+.home-features {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  gap: 16px;
+  padding-inline: clamp(16px, 4vw, 64px);
+}
+
+.home-feature {
+  display: block;
+  width: 100%;
+  height: clamp(380px, 38vw, 520px);
+  object-fit: contain;
+
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 24px;
+}
+
+.home-features > .home-feature:first-child {
+  object-position: 0% bottom;
+}
+
+.home-features > .home-feature:last-child {
+  object-position: right bottom;
+}
+
+@media (max-width: 700px) {
+  .home-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

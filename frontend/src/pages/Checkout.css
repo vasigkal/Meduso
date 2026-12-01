@@ -1,0 +1,143 @@
+.checkout {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  color: #191914;
+}
+
+.checkout,
+.checkout * {
+  box-sizing: border-box;
+}
+
+.checkout h1 {
+  margin: 0 0 32px;
+  font-size: clamp(36px, 6vw, 56px);
+  line-height: 1.1;
+}
+
+.checkout .order-summary {
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 1px solid #d5ccb7;
+  border-radius: 10px;
+  background: #fffdf7;
+}
+
+.checkout .order-summary h2 {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.checkout .order-summary p {
+  margin: 12px 0;
+  color: #514c40;
+  line-height: 1.6;
+}
+
+.checkout .order-summary h3 {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #d5ccb7;
+  color: #a63b24;
+  font-size: 24px;
+}
+
+.checkout form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.checkout form label {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.checkout input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 14px;
+  border: 1px solid #b7ae98;
+  border-radius: 6px;
+  background: #fffdf7;
+  color: #191914;
+  font: inherit;
+  font-size: 16px;
+}
+
+.checkout input::placeholder {
+  color: #706958;
+}
+
+.checkout button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 14px 24px;
+  border: 2px solid #a63b24;
+  border-radius: 6px;
+  background: #a63b24;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout button:hover {
+  border-color: #87301d;
+  background: #87301d;
+}
+
+.checkout button:disabled {
+  border-color: #ded8cb;
+  background: #ded8cb;
+  color: #625c50;
+  cursor: not-allowed;
+}
+
+.checkout :is(input, button):focus-visible {
+  outline: 3px solid #191914;
+  outline-offset: 4px;
+}
+
+.checkout p,
+.checkout h2,
+.checkout h3,
+.checkout > div {
+  overflow-wrap: anywhere;
+}
+
+.checkout-message {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.checkout-message.success {
+  border-color: #b8cdbb;
+  background: #e7efe5;
+  color: #28603a;
+}
+
+.checkout-message.error {
+  border-color: #dfb8ae;
+  background: #f7e8e2;
+  color: #a12d22;
+}
+
+@media (max-width: 600px) {
+  .checkout {
+    padding: 32px 16px;
+  }
+
+  .checkout .order-summary {
+    padding: 20px;
+  }
+}

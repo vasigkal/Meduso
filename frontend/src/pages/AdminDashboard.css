@@ -1,0 +1,165 @@
+.admin-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-dashboard > h1 {
+  margin-bottom: 10px;
+}
+
+.admin-dashboard > p {
+  margin-bottom: 30px;
+  color: #555;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  padding: 24px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h2 {
+  margin: 0 0 16px;
+  font-size: 18px;
+  color: #555;
+}
+
+.dashboard-card p {
+  margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  color: #111;
+}
+
+.recent-orders {
+  margin-top: 40px;
+}
+
+.recent-orders h2 {
+  margin-bottom: 20px;
+}
+
+.recent-orders-table {
+  overflow: hidden;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.recent-order {
+  display: grid;
+  grid-template-columns: 80px 1.5fr 1fr 1fr 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  align-items: center;
+}
+
+.recent-order:last-child {
+  border-bottom: none;
+}
+
+.recent-order-header {
+  background-color: #222;
+  color: white;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .recent-orders-table {
+    overflow-x: auto;
+  }
+
+  .recent-order {
+    min-width: 650px;
+  }
+}
+
+.dashboard-status {
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.dashboard-status-pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.dashboard-status-processing {
+  background-color: #cfe2ff;
+  color: #084298;
+}
+
+.dashboard-status-shipped {
+  background-color: #e2d9f3;
+  color: #432874;
+}
+
+.dashboard-status-completed {
+  background-color: #d1e7dd;
+  color: #0f5132;
+}
+
+.dashboard-status-cancelled {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+.view-all-orders {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #222;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.view-all-orders:hover {
+  background-color: #444;
+}
+
+.dashboard-card-warning {
+  border-left: 6px solid #f0ad4e;
+}
+
+.dashboard-card-warning p {
+  color: #b86b00;
+}
+
+.dashboard-card-danger {
+  border-left: 6px solid #dc3545;
+}
+
+.dashboard-card-danger p {
+  color: #dc3545;
+}
+
+.manage-stock-link {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background-color: #222;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.manage-stock-link:hover {
+  background-color: #444;
+}
