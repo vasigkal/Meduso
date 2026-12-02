@@ -3,9 +3,10 @@ import { Link, useSearchParams } from "react-router-dom";
 import "./Products.css";
 
 function Products({ addToCart, cart }) {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const searchQuery = searchParams.get("search") || "";
   const [products, setProducts] = useState([]);
-  const [category, setCategory] = useState("All");
+  const category = searchParams.get("category") || "All";
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOption, setSortOption] = useState("default");
   const [isLoading, setIsLoading] = useState(true);
@@ -13,8 +14,8 @@ function Products({ addToCart, cart }) {
   const [inStockOnly, setInStockOnly] = useState(true);
 
   useEffect(() => {
-    setSearchTerm(searchParams.get("search") || "");
-  }, [searchParams]);
+    setSearchTerm(searchQuery);
+  }, [searchQuery]);
 
   useEffect(() => {
     async function fetchProducts() {
@@ -49,7 +50,12 @@ function Products({ addToCart, cart }) {
   ];
   function resetFilters() {
     setSearchTerm("");
-    setCategory("All");
+    setSearchParams((currentParams) => {
+      const nextParams = new URLSearchParams(currentParams);
+      nextParams.delete("category");
+      nextParams.delete("search");
+      return nextParams;
+    });
     setSortOption("default");
     setInStockOnly(false);
   }
@@ -89,7 +95,7 @@ function Products({ addToCart, cart }) {
   if (isLoading) {
     return (
       <div className="products-page">
-        <h1>Products</h1>
+        <h1>Creations</h1>
         <p>Loading products...</p>
       </div>
     );
@@ -98,7 +104,7 @@ function Products({ addToCart, cart }) {
   if (error) {
     return (
       <div className="products-page">
-        <h1>Products</h1>
+        <h1>Creations</h1>
         <p className="products-error">{error}</p>
       </div>
     );
@@ -112,13 +118,11 @@ function Products({ addToCart, cart }) {
 
   return (
     <div className="products-page">
-      <h1>Products</h1>
-      <label htmlFor="product-search" className="product-search-label">
-        Search products
-      </label>
+      <h1>Creations</h1>
       <input
         className="product-customer-search"
         id="product-search"
+        aria-label="Search products"
         type="text"
         placeholder="Search products..."
         value={searchTerm}
@@ -133,38 +137,40 @@ function Products({ addToCart, cart }) {
           Clear Search
         </button>
       )}
-      <label className="stock-filter">
-        <input
-          type="checkbox"
-          checked={inStockOnly}
-          onChange={(event) => setInStockOnly(event.target.checked)}
-        />
-        <span>In stock only</span>
-      </label>
-      <div className="product-sorting">
-        <label htmlFor="sort-products">Sort by: </label>
+      <div className="product-filter-controls">
+        <label className="stock-filter">
+          <input
+            type="checkbox"
+            checked={inStockOnly}
+            onChange={(event) => setInStockOnly(event.target.checked)}
+          />
+          <span>In stock only</span>
+        </label>
+        <div className="product-sorting">
+          <label htmlFor="sort-products">Sort by: </label>
 
-        <select
-          id="sort-products"
-          value={sortOption}
-          onChange={(event) => setSortOption(event.target.value)}
-        >
-          <option value="default">Default</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
-          <option value="name-az">Name: A–Z</option>
-          <option value="name-za">Name: Z–A</option>
-        </select>
+          <select
+            id="sort-products"
+            value={sortOption}
+            onChange={(event) => setSortOption(event.target.value)}
+          >
+            <option value="default">Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name-az">Name: A–Z</option>
+            <option value="name-za">Name: Z–A</option>
+          </select>
+        </div>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            className="reset-product-filters"
+            onClick={resetFilters}
+          >
+            Reset filters
+          </button>
+        )}
       </div>
-      {hasActiveFilters && (
-        <button
-          type="button"
-          className="reset-product-filters"
-          onClick={resetFilters}
-        >
-          Reset filters
-        </button>
-      )}
       <div className="category-filters">
         {categories.map((categoryName) => (
           <button
@@ -172,7 +178,17 @@ function Products({ addToCart, cart }) {
             key={categoryName}
             className={category === categoryName ? "active-category" : ""}
             aria-pressed={category === categoryName}
-            onClick={() => setCategory(categoryName)}
+              onClick={() => {
+                setSearchParams((currentParams) => {
+                  const nextParams = new URLSearchParams(currentParams);
+                  if (categoryName === "All") {
+                    nextParams.delete("category");
+                  } else {
+                    nextParams.set("category", categoryName);
+                  }
+                  return nextParams;
+                });
+              }}
           >
             {categoryName}
           </button>
@@ -222,22 +238,6 @@ function Products({ addToCart, cart }) {
             <p>{product.description}</p>
 
             <span className="price">€{product.price.toFixed(2)}</span>
-            <p
-              className={`product-stock ${
-                product.stock === 0
-                  ? "stock-unavailable"
-                  : product.stock <= 3
-                    ? "stock-low"
-                    : "stock-available"
-              }`}
-            >
-              {product.stock === 0
-                ? "Out of stock"
-                : product.stock <= 3
-                  ? `Only ${product.stock} left`
-                  : "In stock"}
-            </p>
-
             {getCartQuantity(product.id) > 0 && (
               <p className="product-cart-quantity">
                 In cart: <strong>{getCartQuantity(product.id)}</strong>

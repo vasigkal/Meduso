@@ -38,7 +38,7 @@
 .navbar-admin {
   grid-area: admin;
   justify-content: flex-end;
-  font-size: 14px;
+  font-size: 1rem;
 }
 
 .navbar a {
@@ -50,7 +50,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 14px;
+  font-size: 1rem;
   font-weight: 400;
   color: var(--brand-rust);
 }

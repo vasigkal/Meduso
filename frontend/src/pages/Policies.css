@@ -1,0 +1,47 @@
+.policy-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 64px clamp(24px, 4vw, 48px);
+  color: var(--brand-black);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.policy-page h1 {
+  margin: 0 0 24px;
+  color: var(--brand-purple);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1;
+}
+
+.policy-page section {
+  margin-top: 32px;
+}
+
+.policy-page h2,
+.policy-page h3 {
+  margin: 0 0 10px;
+  color: var(--brand-purple);
+}
+
+.policy-page h2 {
+  font-size: 20px;
+}
+
+.policy-page h3 {
+  font-size: 16px;
+}
+
+.policy-page p {
+  margin: 0 0 16px;
+}
+
+.policy-page a {
+  color: var(--brand-rust);
+}
+
+@media (max-width: 600px) {
+  .policy-page {
+    padding: 32px 16px;
+  }
+}

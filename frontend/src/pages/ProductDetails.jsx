@@ -112,18 +112,6 @@ function ProductDetailsContent({ id, addToCart, cart }) {
 
           <p className="product-details-description">{product.description}</p>
 
-          <p
-            className={`product-details-stock ${
-              outOfStock ? "is-unavailable" : "is-available"
-            }`}
-          >
-            {outOfStock
-              ? "Out of stock"
-              : product.stock <= 3
-                ? `Only ${product.stock} left`
-                : "In stock"}
-          </p>
-
           {quantityInCart > 0 && (
             <p className="product-details-cart" aria-live="polite">
               In your cart: <strong>{quantityInCart}</strong>

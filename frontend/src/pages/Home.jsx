@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import Footer from "../components/Footer";
 import "./Home.css";
 
 function Home() {
@@ -59,8 +60,8 @@ function Home() {
         </div>
         <div className="home-hero-content">
           <p className="home-description">
-            Explore our products and find something that speaks to{" "}
-            <strong className="home-accent">you</strong>.
+            <span>Explore our products and find</span>
+            <span>something that speaks to <strong className="home-accent">you</strong>.</span>
           </p>
 
           <Link to="/products" className="home-button">
@@ -101,30 +102,7 @@ function Home() {
           </button>
         </div>
       </div>
-      <footer className="home-footer">
-        <div>
-          <h2>Explore</h2>
-          <Link to="/products?search=mug">Mugs</Link>
-          <Link to="/products?search=scrunch">Scrunchies</Link>
-          <Link to="/products?search=bag">Bags</Link>
-          <Link to="/products?search=earring">Earrings</Link>
-        </div>
-        <div>
-          <h2>About</h2>
-          <span>About us</span>
-          <span>Contact</span>
-        </div>
-        <div>
-          <h2>FAQ</h2>
-          <span>Payment</span>
-          <span>Shipping</span>
-        </div>
-        <div>
-          <h2>Information</h2>
-          <span>Privacy policy</span>
-          <span>Terms of use</span>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

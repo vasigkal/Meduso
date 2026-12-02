@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import AdminProducts from "./pages/AdminProducts";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
@@ -11,6 +12,8 @@ import Checkout from "./pages/Checkout";
 import AdminOrders from "./pages/AdminOrders";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import TermsOfUse from "./pages/TermsOfUse";
 
 function App() {
   const [cart, setCart] = useState(() => {
@@ -129,8 +132,15 @@ function App() {
 
         <Route
           path="/products"
-          element={<Products addToCart={addToCart} cart={cart} />}
+          element={
+            <div className="page-with-footer">
+              <Products addToCart={addToCart} cart={cart} />
+              <Footer />
+            </div>
+          }
         />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/terms-of-use" element={<TermsOfUse />} />
 
         <Route
           path="/cart"

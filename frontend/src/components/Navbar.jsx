@@ -15,7 +15,7 @@ function Navbar({ cart, adminUsername, onAdminLogout }) {
 
       <div className="navbar-links">
         <Link to="/">Home</Link>
-        <Link to="/products">Products</Link>
+        <Link to="/products">Creations</Link>
       </div>
 
       <div className="navbar-admin">

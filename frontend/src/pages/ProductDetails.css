@@ -13,7 +13,7 @@
 .product-back-link {
   display: inline-block;
   margin-bottom: 32px;
-  color: #a63b24;
+  color: var(--brand-rust);
   font-weight: 600;
   text-decoration: none;
 }
@@ -31,9 +31,9 @@
 
 .product-details-image {
   padding: 24px;
-  border: 1px solid #d5ccb7;
-  border-radius: 10px;
-  background: #fffdf7;
+  border: 1px solid #3b1654;
+  border-radius: 12px;
+  background: #fff;
 }
 
 .product-details-image img {
@@ -51,7 +51,7 @@
 
 .product-details-category {
   margin: 0 0 12px;
-  color: #a63b24;
+  color: var(--brand-rust);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -59,35 +59,26 @@
 
 .product-details-info h1 {
   margin: 0;
+  color: var(--brand-purple);
   font-size: clamp(32px, 5vw, 48px);
   line-height: 1.15;
 }
 
 .product-details-price {
   margin: 24px 0;
-  color: #a63b24;
+  color: var(--brand-rust);
   font-size: 30px;
   font-weight: 700;
 }
 
 .product-details-description {
   margin: 0 0 24px;
-  color: #514c40;
+  color: var(--brand-rust);
   font-size: 18px;
   line-height: 1.7;
   white-space: pre-line;
 }
 
-.product-details-stock {
-  margin: 16px 0;
-  font-weight: 600;
-}
-
-.product-details-stock.is-available {
-  color: #28603a;
-}
-
-.product-details-stock.is-unavailable,
 .product-details-error {
   color: #a12d22;
 }
@@ -95,30 +86,32 @@
 .product-details-cart {
   padding: 12px 16px;
   border-radius: 6px;
-  background: #eee6d5;
-  color: #514c40;
+  background: #fff5f1;
+  color: var(--brand-rust);
 }
 
 .product-details-button {
   width: 100%;
   margin-top: 16px;
   padding: 16px 24px;
-  border: 2px solid #a63b24;
+  border: 2px solid var(--brand-purple);
   border-radius: 6px;
-  background: #a63b24;
+  background: var(--brand-rust);
   color: #fff;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
-.product-details-button:hover {
-  border-color: #87301d;
-  background: #87301d;
+.product-details-button:hover:not(:disabled),
+.product-details-button:active:not(:disabled) {
+  border-color: var(--brand-purple);
+  background: #fff5f1;
+  color: var(--brand-rust);
 }
 
 .product-details-button:disabled {
-  border-color: #ded8cb;
+  border-color: var(--brand-purple);
   background: #ded8cb;
   color: #625c50;
   cursor: not-allowed;
