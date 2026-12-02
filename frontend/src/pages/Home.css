@@ -126,7 +126,7 @@
 .home-hero-pouch {
   width: clamp(90px, 12vw, 175px);
   bottom: -5%;
-  left: 48%;
+  left: 38%;
   transform: rotate(18deg);
 }
 
@@ -340,9 +340,9 @@
 
 .home-features {
   display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 16px;
-  padding-inline: clamp(16px, 4vw, 64px);
+  padding-inline: clamp(8px, 1.5vw, 24px);
 }
 
 .home-feature {
@@ -352,20 +352,134 @@
   object-fit: contain;
 
   box-sizing: border-box;
-  border: 2px solid #000;
-  border-radius: 24px;
+  border: 1px solid #3b1654;
+  border-radius: 12px;
 }
 
-.home-features > .home-feature:first-child {
-  object-position: 0% bottom;
+.home-feature-vaso,
+.home-feature-sewing {
+  position: relative;
+  overflow: hidden;
 }
 
-.home-features > .home-feature:last-child {
+.home-vaso-portrait {
+  display: block;
+  width: 65%;
+  height: 100%;
+  object-fit: contain;
+  object-position: clamp(-44px, -3vw, -20px) bottom;
+}
+
+.home-vaso-intro,
+.home-vaso-about {
+  position: absolute;
+  right: clamp(8px, 3vw, 40px);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--brand-rust);
+}
+
+.home-vaso-intro {
+  top: clamp(10px, 2vw, 24px);
+  left: 48%;
+  right: clamp(8px, 2vw, 24px);
+  line-height: 1.4;
+}
+
+.home-vaso-about,
+.home-sewing-interest {
+  bottom: clamp(8px, 2vw, 24px);
+  padding: 8px 12px;
+  font-family: inherit;
+  background: #fff;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+.home-sewing-interest {
+  position: absolute;
+  left: clamp(8px, 2vw, 24px);
+  margin: 0;
+  color: var(--brand-rust);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.home-sewing-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   object-position: right bottom;
 }
 
+.home-sewing-info {
+  position: absolute;
+  top: clamp(10px, 2vw, 24px);
+  left: clamp(8px, 2vw, 24px);
+  max-width: calc(100% - 16px);
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--brand-rust);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.home-sewing-info h2 {
+  margin: 0 0 8px;
+  font-size: 1em;
+}
+
+.home-sewing-info p {
+  margin: 0 0 8px;
+}
+
+.home-sewing-info p:last-child {
+  margin-bottom: 0;
+}
+
+.home-footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  min-height: clamp(152px, 15.2vw, 208px);
+  margin: 16px clamp(8px, 1.5vw, 24px) 0;
+  padding: 20px clamp(16px, 3vw, 40px);
+  border: 1px solid #3b1654;
+  border-radius: 12px;
+  color: var(--brand-rust);
+  font-size: 14px;
+}
+
+.home-footer h2 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.home-footer a,
+.home-footer span {
+  display: block;
+  margin-bottom: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-footer a:hover {
+  text-decoration: underline;
+}
+
 @media (max-width: 700px) {
-  .home-features {
-    grid-template-columns: minmax(0, 1fr);
+  .home-feature {
+    height: clamp(260px, 54vw, 380px);
+  }
+
+  .home-vaso-intro,
+  .home-sewing-info {
+    font-size: clamp(11px, 2vw, 14px);
+  }
+
+  .home-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

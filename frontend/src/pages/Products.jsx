@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import "./Products.css";
 
 function Products({ addToCart, cart }) {
+  const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [category, setCategory] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
@@ -10,6 +11,10 @@ function Products({ addToCart, cart }) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [inStockOnly, setInStockOnly] = useState(true);
+
+  useEffect(() => {
+    setSearchTerm(searchParams.get("search") || "");
+  }, [searchParams]);
 
   useEffect(() => {
     async function fetchProducts() {

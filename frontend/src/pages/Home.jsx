@@ -69,17 +69,62 @@ function Home() {
         </div>
       </section>
       <div className="home-features">
-        <img
-          className="home-feature"
-          src="/home/Vaso.png"
-          alt="Η Βάσω με πολύχρωμη φούστα"
-        />
-        <img
-          className="home-feature"
-          src="/home/Sewing.png"
-          alt="Πλεκτή κίτρινη μπλούζα και εμπριμέ φούστα"
-        />
+        <div className="home-feature home-feature-vaso">
+          <img
+            className="home-vaso-portrait"
+            src="/home/Vaso.png"
+            alt="Vaso wearing a colorful skirt"
+          />
+          <p className="home-vaso-intro">
+            Hi, I’m Vaso! I love bold colors, playful details and a good celebration.
+            Life is more beautiful when we share laughter, dance and a little joy.
+            That same spirit finds its way into every creation I make.
+          </p>
+          <button className="home-vaso-about" type="button" disabled>
+            About us
+          </button>
+        </div>
+        <div className="home-feature home-feature-sewing">
+          <img
+            className="home-sewing-image"
+            src="/home/Sewing.png"
+            alt="Yellow knitted top and patterned skirt"
+          />
+          <div className="home-sewing-info">
+            <h2>Sewing workshops</h2>
+            <p>Join Vaso for a sewing workshop.</p>
+            <p>Wednesday at 6:00 pm<br />Saturday at 11:00 am</p>
+            <p>Lessons start September 30.</p>
+          </div>
+          <button className="home-sewing-interest" type="button" disabled>
+            I am interested!
+          </button>
+        </div>
       </div>
+      <footer className="home-footer">
+        <div>
+          <h2>Explore</h2>
+          <Link to="/products?search=mug">Mugs</Link>
+          <Link to="/products?search=scrunch">Scrunchies</Link>
+          <Link to="/products?search=bag">Bags</Link>
+          <Link to="/products?search=earring">Earrings</Link>
+        </div>
+        <div>
+          <h2>About</h2>
+          <span>About us</span>
+          <span>Contact</span>
+        </div>
+        <div>
+          <h2>FAQ</h2>
+          <span>Payment</span>
+          <span>Shipping</span>
+        </div>
+        <div>
+          <h2>Information</h2>
+          <span>Privacy policy</span>
+          <span>Terms of use</span>
+        </div>
+      </footer>
     </main>
   );
 }
