@@ -2,15 +2,16 @@
   width: min(420px, 90%);
   margin: 70px auto;
   padding: 35px;
-  background-color: white;
-  border: 1px solid #dddddd;
+  background-color: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--brand-purple) 25%, var(--surface));
   border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-purple) 12%, transparent);
 }
 
 .admin-login h1 {
   margin-top: 0;
   margin-bottom: 25px;
+  color: var(--brand-purple);
   text-align: center;
 }
 
@@ -24,8 +25,10 @@
   box-sizing: border-box;
   width: 100%;
   padding: 12px;
-  border: 1px solid #cccccc;
+  border: 1px solid color-mix(in srgb, var(--brand-purple) 55%, var(--surface));
   border-radius: 6px;
+  background-color: var(--surface);
+  color: var(--brand-black);
   font-size: 16px;
 }
 
@@ -33,10 +36,19 @@
   padding: 12px;
   border: none;
   border-radius: 6px;
-  background-color: #111111;
-  color: white;
+  background-color: var(--brand-rust);
+  color: var(--surface);
   font-size: 16px;
   cursor: pointer;
+}
+
+.admin-login button:hover:not(:disabled) {
+  background-color: var(--brand-purple);
+}
+
+.admin-login :is(input, button):focus-visible {
+  outline: 2px solid var(--brand-purple);
+  outline-offset: 2px;
 }
 
 .admin-login button:disabled {
@@ -46,6 +58,6 @@
 
 .admin-login p {
   margin-bottom: 0;
-  color: #b00020;
+  color: var(--brand-rust);
   text-align: center;
 }

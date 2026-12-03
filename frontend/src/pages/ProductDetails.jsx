@@ -1,16 +1,20 @@
+import { useLanguage } from "../language";
+import { productImage } from "../productImage";
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import Link from "../components/SiteLink";
 import "./ProductDetails.css";
 
-function ProductDetails({ addToCart, cart }) {
+function ProductDetails({ addToCart, cart, isAdmin }) {
   const { id } = useParams();
 
   return (
-    <ProductDetailsContent key={id} id={id} addToCart={addToCart} cart={cart} />
+    <ProductDetailsContent key={id} id={id} addToCart={addToCart} cart={cart} isAdmin={isAdmin} />
   );
 }
 
-function ProductDetailsContent({ id, addToCart, cart }) {
+function ProductDetailsContent({ id, addToCart, cart, isAdmin }) {
+  const { t, categoryName: localizedCategory, productName, productDescription } = useLanguage();
   const [product, setProduct] = useState(null);
   const [error, setError] = useState("");
 
@@ -20,7 +24,7 @@ function ProductDetailsContent({ id, addToCart, cart }) {
     async function fetchProduct() {
       try {
         const response = await fetch(
-          `http://127.0.0.1:5000/api/products/${id}`,
+          `/api/products/${id}`,
           { signal: controller.signal },
         );
 
@@ -56,14 +60,12 @@ function ProductDetailsContent({ id, addToCart, cart }) {
   if (error || !product) {
     return (
       <main className="product-details-page">
-        <Link className="product-back-link" to="/products">
-          ← Back to products
-        </Link>
+        <Link className="product-back-link" to="/products">{t("← Back to products")}</Link>
         <p
           className={error ? "product-details-error" : ""}
           role={error ? "alert" : "status"}
         >
-          {error || "Loading product..."}
+          {t(error || "Loading product...")}
         </p>
       </main>
     );
@@ -78,16 +80,14 @@ function ProductDetailsContent({ id, addToCart, cart }) {
 
   return (
     <main className="product-details-page">
-      <Link className="product-back-link" to="/products">
-        ← Back to products
-      </Link>
+      <Link className="product-back-link" to="/products">{t("← Back to products")}</Link>
 
       <div className="product-details-layout">
         <div className="product-details-image">
           <img
             key={`${product.id}-${product.image}`}
-            src={product.image || "/product-placeholder.svg"}
-            alt={product.name}
+            src={productImage(product.image)}
+            alt={productName(product)}
             onError={(event) => {
               const image = event.currentTarget;
 
@@ -101,20 +101,19 @@ function ProductDetailsContent({ id, addToCart, cart }) {
 
         <section className="product-details-info">
           {product.category && (
-            <p className="product-details-category">{product.category}</p>
+            <p className="product-details-category">{localizedCategory(product.category)}</p>
           )}
 
-          <h1>{product.name}</h1>
+          <h1>{productName(product)}</h1>
 
           <p className="product-details-price">
             €{Number(product.price).toFixed(2)}
           </p>
 
-          <p className="product-details-description">{product.description}</p>
+          <p className="product-details-description">{productDescription(product)}</p>
 
-          {quantityInCart > 0 && (
-            <p className="product-details-cart" aria-live="polite">
-              In your cart: <strong>{quantityInCart}</strong>
+          {!isAdmin && quantityInCart > 0 && (
+            <p className="product-details-cart" aria-live="polite">{t("In your cart:")}{" "}<strong>{quantityInCart}</strong>
             </p>
           )}
 
@@ -122,13 +121,13 @@ function ProductDetailsContent({ id, addToCart, cart }) {
             className="product-details-button"
             type="button"
             onClick={() => addToCart(product)}
-            disabled={outOfStock || stockLimitReached}
+            disabled={isAdmin || outOfStock || stockLimitReached}
           >
-            {outOfStock
-              ? "Out of Stock"
+            {isAdmin ? "Admin mode" : outOfStock
+              ? t("Out of Stock")
               : stockLimitReached
-                ? "Maximum Stock Reached"
-                : "Add to Cart"}
+                ? t("Maximum Stock Reached")
+                : t("Add to Cart")}
           </button>
         </section>
       </div>

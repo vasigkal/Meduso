@@ -1,26 +1,36 @@
-import { useEffect, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useLanguage } from "../language";
+import { productImage } from "../productImage";
+import { useContext, useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import Link from "../components/SiteLink";
 import "./Products.css";
+import { StoreContentContext } from "../storeContent";
 
-function Products({ addToCart, cart }) {
+function Products({ addToCart, cart, isAdmin }) {
+  const { t, categoryName: localizedCategory, language, productName, productDescription } = useLanguage();
+  const { categories: storeCategories } = useContext(StoreContentContext);
   const [searchParams, setSearchParams] = useSearchParams();
-  const searchQuery = searchParams.get("search") || "";
+  const searchTerm = searchParams.get("search") || "";
   const [products, setProducts] = useState([]);
   const category = searchParams.get("category") || "All";
-  const [searchTerm, setSearchTerm] = useState("");
   const [sortOption, setSortOption] = useState("default");
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [inStockOnly, setInStockOnly] = useState(true);
 
-  useEffect(() => {
-    setSearchTerm(searchQuery);
-  }, [searchQuery]);
+  function setSearchTerm(value) {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      if (value) next.set("search", value);
+      else next.delete("search");
+      return next;
+    }, { replace: true });
+  }
 
   useEffect(() => {
     async function fetchProducts() {
       try {
-        const response = await fetch("http://127.0.0.1:5000/api/products");
+        const response = await fetch("/api/products");
 
         if (!response.ok) {
           throw new Error("Could not load products.");
@@ -40,16 +50,8 @@ function Products({ addToCart, cart }) {
     fetchProducts();
   }, []);
 
-  const categories = [
-    "All",
-    ...new Set(
-      products
-        .map((product) => product.category)
-        .filter((categoryName) => categoryName),
-    ),
-  ];
+  const categories = ["All", ...storeCategories.filter((name) => name !== "All")];
   function resetFilters() {
-    setSearchTerm("");
     setSearchParams((currentParams) => {
       const nextParams = new URLSearchParams(currentParams);
       nextParams.delete("category");
@@ -70,9 +72,9 @@ function Products({ addToCart, cart }) {
     const matchesCategory = category === "All" || product.category === category;
 
     const matchesSearch =
-      product.name.toLowerCase().includes(normalizedSearch) ||
-      (product.description || "").toLowerCase().includes(normalizedSearch) ||
-      (product.category || "").toLowerCase().includes(normalizedSearch);
+      productName(product).toLowerCase().includes(normalizedSearch) ||
+      (productDescription(product) || "").toLowerCase().includes(normalizedSearch) ||
+      localizedCategory(product.category || "").toLowerCase().includes(normalizedSearch);
 
     const matchesStock = !inStockOnly || product.stock > 0;
 
@@ -85,9 +87,9 @@ function Products({ addToCart, cart }) {
       case "price-high":
         return b.price - a.price;
       case "name-az":
-        return a.name.localeCompare(b.name);
+        return productName(a).localeCompare(productName(b), language);
       case "name-za":
-        return b.name.localeCompare(a.name);
+        return productName(b).localeCompare(productName(a), language);
       default:
         return 0;
     }
@@ -95,8 +97,8 @@ function Products({ addToCart, cart }) {
   if (isLoading) {
     return (
       <div className="products-page">
-        <h1>Creations</h1>
-        <p>Loading products...</p>
+        <h1>{t("Creations")}</h1>
+        <p>{t("Loading products...")}</p>
       </div>
     );
   }
@@ -104,8 +106,8 @@ function Products({ addToCart, cart }) {
   if (error) {
     return (
       <div className="products-page">
-        <h1>Creations</h1>
-        <p className="products-error">{error}</p>
+        <h1>{t("Creations")}</h1>
+        <p className="products-error">{t(error)}</p>
       </div>
     );
   }
@@ -118,13 +120,13 @@ function Products({ addToCart, cart }) {
 
   return (
     <div className="products-page">
-      <h1>Creations</h1>
+      <h1>{t("Creations")}</h1>
       <input
         className="product-customer-search"
         id="product-search"
-        aria-label="Search products"
+        aria-label={t("Search products")}
         type="text"
-        placeholder="Search products..."
+        placeholder={t("Search products...")}
         value={searchTerm}
         onChange={(event) => setSearchTerm(event.target.value)}
       />
@@ -133,9 +135,7 @@ function Products({ addToCart, cart }) {
           className="clear-customer-search"
           type="button"
           onClick={() => setSearchTerm("")}
-        >
-          Clear Search
-        </button>
+        >{t("Clear Search")}</button>
       )}
       <div className="product-filter-controls">
         <label className="stock-filter">
@@ -144,21 +144,21 @@ function Products({ addToCart, cart }) {
             checked={inStockOnly}
             onChange={(event) => setInStockOnly(event.target.checked)}
           />
-          <span>In stock only</span>
+          <span>{t("In stock only")}</span>
         </label>
         <div className="product-sorting">
-          <label htmlFor="sort-products">Sort by: </label>
+          <label htmlFor="sort-products">{t("Sort by:")}{" "}</label>
 
           <select
             id="sort-products"
             value={sortOption}
             onChange={(event) => setSortOption(event.target.value)}
           >
-            <option value="default">Default</option>
-            <option value="price-low">Price: Low to High</option>
-            <option value="price-high">Price: High to Low</option>
-            <option value="name-az">Name: A–Z</option>
-            <option value="name-za">Name: Z–A</option>
+            <option value="default">{t("Default")}</option>
+            <option value="price-low">{t("Price: Low to High")}</option>
+            <option value="price-high">{t("Price: High to Low")}</option>
+            <option value="name-az">{t("Name: A–Z")}</option>
+            <option value="name-za">{t("Name: Z–A")}</option>
           </select>
         </div>
         {hasActiveFilters && (
@@ -166,16 +166,14 @@ function Products({ addToCart, cart }) {
             type="button"
             className="reset-product-filters"
             onClick={resetFilters}
-          >
-            Reset filters
-          </button>
+          >{t("Reset filters")}</button>
         )}
       </div>
       <div className="category-filters">
         {categories.map((categoryName) => (
           <button
             type="button"
-            key={categoryName}
+            key={localizedCategory(categoryName)}
             className={category === categoryName ? "active-category" : ""}
             aria-pressed={category === categoryName}
               onClick={() => {
@@ -190,7 +188,7 @@ function Products({ addToCart, cart }) {
                 });
               }}
           >
-            {categoryName}
+            {localizedCategory(categoryName)}
           </button>
         ))}
       </div>
@@ -198,8 +196,8 @@ function Products({ addToCart, cart }) {
         <div className="no-products-message">
           <p>
             {products.length === 0
-              ? "No products are available yet."
-              : "No products match your filters."}
+              ? t("No products are available yet.")
+              : t("No products match your filters.")}
           </p>
 
           {hasActiveFilters && (
@@ -207,22 +205,20 @@ function Products({ addToCart, cart }) {
               type="button"
               className="reset-product-filters"
               onClick={resetFilters}
-            >
-              Reset filters
-            </button>
+            >{t("Reset filters")}</button>
           )}
         </div>
       )}
       <p className="product-results-count" aria-live="polite">
-        Showing {filteredProducts.length} of {products.length} products
+        {t(`Showing ${filteredProducts.length} of ${products.length} products`, `Εμφανίζονται ${filteredProducts.length} από ${products.length} προϊόντα`)}
       </p>
       <div className="product-grid">
         {sortedProducts.map((product) => (
           <div className="product-card" key={product.id}>
             <Link to={`/products/${product.id}`}>
               <img
-                src={product.image || "/product-placeholder.svg"}
-                alt={product.name}
+                src={productImage(product.image)}
+                alt={productName(product)}
                 onError={(event) => {
                   const image = event.currentTarget;
 
@@ -232,30 +228,29 @@ function Products({ addToCart, cart }) {
                   }
                 }}
               />
-              <h2>{product.name}</h2>
+              <h2>{productName(product)}</h2>
             </Link>
 
-            <p>{product.description}</p>
+            <p>{productDescription(product)}</p>
 
             <span className="price">€{product.price.toFixed(2)}</span>
-            {getCartQuantity(product.id) > 0 && (
-              <p className="product-cart-quantity">
-                In cart: <strong>{getCartQuantity(product.id)}</strong>
+            {!isAdmin && getCartQuantity(product.id) > 0 && (
+              <p className="product-cart-quantity">{t("In cart:")}{" "}<strong>{getCartQuantity(product.id)}</strong>
               </p>
             )}
 
             <button
               onClick={() => addToCart(product)}
               disabled={
-                product.stock === 0 ||
+                isAdmin || product.stock === 0 ||
                 getCartQuantity(product.id) >= product.stock
               }
             >
-              {product.stock === 0
-                ? "Out of Stock"
+              {isAdmin ? "Admin mode" : product.stock === 0
+                ? t("Out of Stock")
                 : getCartQuantity(product.id) >= product.stock
-                  ? "Maximum Stock Reached"
-                  : "Add to Cart"}
+                  ? t("Maximum Stock Reached")
+                  : t("Add to Cart")}
             </button>
           </div>
         ))}

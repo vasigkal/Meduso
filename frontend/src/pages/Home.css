@@ -376,6 +376,37 @@
   overflow: hidden;
 }
 
+.home-feature-vaso,
+.home-feature-sewing {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 70% 8%, #fcf7fc 0%, transparent 55%),
+    linear-gradient(120deg, #f8edf7 10%, #e8d4ef 65%, #d7b8e4);
+}
+
+:is(.home-feature-vaso, .home-feature-sewing)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -18%;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 96'%3E%3Cg fill='none' stroke='%23703492' stroke-width='1.4' stroke-linecap='round' stroke-dasharray='3 4'%3E%3Cpath opacity='.22' d='M32 17Q35 5 48 6Q45 18 32 17ZM91 59Q94 47 107 48Q104 60 91 59Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 128px 96px;
+  mask-image: radial-gradient(ellipse at 66% 68%, #000 16%, transparent 70%);
+  animation: home-feature-pattern-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes home-feature-pattern-drift {
+  from { transform: translate(-2%, 1%) rotate(-5deg); }
+  to { transform: translate(3%, -4%) rotate(5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.home-feature-vaso, .home-feature-sewing)::before {
+    animation: none;
+  }
+}
+
 .home-vaso-portrait {
   display: block;
   width: 65%;
@@ -416,6 +447,11 @@
   background: #fff5f1;
 }
 
+.home-vaso-about,
+.home-sewing-interest {
+  text-decoration: none;
+}
+
 .home-sewing-interest {
   position: absolute;
   left: clamp(8px, 2vw, 24px);
@@ -439,7 +475,6 @@
   left: clamp(8px, 2vw, 24px);
   max-width: calc(100% - 16px);
   padding: 6px;
-  background: rgba(255, 255, 255, 0.9);
   color: var(--brand-rust);
   font-size: 1rem;
   line-height: 1.4;
@@ -452,10 +487,33 @@
 
 .home-sewing-info p {
   margin: 0 0 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .home-sewing-info p:last-child {
   margin-bottom: 0;
+}
+
+.home-feature-sewing {
+  height: auto;
+  min-height: clamp(380px, 38vw, 520px);
+}
+
+.home-feature-sewing .home-sewing-image {
+  position: absolute;
+  inset: 0;
+}
+
+.home-feature-sewing .home-sewing-info {
+  position: relative;
+  inset: auto;
+  width: fit-content;
+  margin: clamp(6px, 1vw, 14px) clamp(8px, 2vw, 24px) 72px;
+}
+
+.home-sewing-info h2 {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 700px) {

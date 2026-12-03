@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import "./App.css";
 import AdminProducts from "./pages/AdminProducts";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
+import About from "./pages/About";
+import Payment from "./pages/Payment";
+import Shipping from "./pages/Shipping";
 import Products from "./pages/Products";
 import Cart from "./pages/Cart";
 import ProductDetails from "./pages/ProductDetails";
@@ -14,8 +17,53 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfUse from "./pages/TermsOfUse";
+import AdminStoreContent from "./pages/AdminStoreContent";
+import { defaultStoreContent, storeContentApi, StoreContentContext } from "./storeContent";
+import { LanguageContext } from "./language";
+import { localeFromPath, localizedPath } from "./siteRoutes";
+import PageMetadata from "./components/PageMetadata";
 
 function App() {
+  return <BrowserRouter><StoreApp /></BrowserRouter>;
+}
+
+function StoreApp() {
+  const location = useLocation();
+  const [preferredLanguage, setLanguage] = useState(() =>
+    localeFromPath(location.pathname) ?? (localStorage.getItem("storeLanguage") === "el" ? "el" : "en"),
+  );
+  const language = localeFromPath(location.pathname) ?? preferredLanguage;
+
+  useEffect(() => {
+    localStorage.setItem("storeLanguage", language);
+    document.documentElement.lang = language;
+  }, [language]);
+
+  const [storeContent, setStoreContent] = useState(defaultStoreContent);
+  const [storeContentStatus, setStoreContentStatus] = useState("loading");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${storeContentApi}/store-content`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load store content.");
+        return response.json();
+      })
+      .then((data) => {
+        setStoreContent({
+          categories: data.categories,
+          categoryTranslations: data.categoryTranslations ?? {},
+          sewing: data.sewing ?? defaultStoreContent.sewing,
+          sewingEl: data.sewingEl ?? defaultStoreContent.sewingEl,
+        });
+        setStoreContentStatus("ready");
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setStoreContentStatus("error");
+      });
+    return () => controller.abort();
+  }, []);
+
   const [cart, setCart] = useState(() => {
     const savedCart = localStorage.getItem("cart");
 
@@ -33,6 +81,7 @@ function App() {
   const [adminUsername, setAdminUsername] = useState(() =>
     localStorage.getItem("adminUsername"),
   );
+  const isAdmin = Boolean(adminToken);
 
   function addToCart(product) {
     setCart((currentCart) => {
@@ -105,54 +154,48 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
+    <LanguageContext.Provider value={{ language, setLanguage }}>
+    <StoreContentContext.Provider value={storeContent}>
+      <PageMetadata />
       <Navbar
         cart={cart}
+        isAdmin={isAdmin}
         adminUsername={adminUsername}
         onAdminLogout={handleAdminLogout}
       />
 
       <Routes>
-        <Route
-          path="/products/:id"
-          element={<ProductDetails addToCart={addToCart} cart={cart} />}
-        />
-        <Route path="/" element={<Home />} />
-
-        <Route
-          path="/checkout"
-          element={
-            <Checkout
-              cart={cart}
-              clearCart={clearCart}
-              removeFromCart={removeFromCart}
-            />
-          }
-        />
-
-        <Route
-          path="/products"
-          element={
-            <div className="page-with-footer">
-              <Products addToCart={addToCart} cart={cart} />
-              <Footer />
-            </div>
-          }
-        />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-use" element={<TermsOfUse />} />
-
-        <Route
-          path="/cart"
-          element={
-            <Cart
-              cart={cart}
-              increaseQuantity={increaseQuantity}
-              decreaseQuantity={decreaseQuantity}
-              removeFromCart={removeFromCart}
-            />
-          }
-        />
+        {["en", "el"].map((locale) => (
+          <Route key={locale} path={`/${locale}`}>
+            <Route index element={<Home />} />
+            <Route path="products/:id" element={<ProductDetails addToCart={addToCart} cart={cart} isAdmin={isAdmin} />} />
+            <Route path="products" element={
+              <div className="page-with-footer">
+                <Products addToCart={addToCart} cart={cart} isAdmin={isAdmin} />
+                <Footer />
+              </div>
+            } />
+            <Route path="about" element={<About />} />
+            <Route path="payment" element={<Payment />} />
+            <Route path="shipping" element={<Shipping />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="terms-of-use" element={<TermsOfUse />} />
+            <Route path="checkout" element={isAdmin ? <Navigate to={`/${locale}/products`} replace /> : (
+              <Checkout cart={cart} clearCart={clearCart} removeFromCart={removeFromCart} />
+            )} />
+            <Route path="cart" element={isAdmin ? <Navigate to={`/${locale}/products`} replace /> : (
+              <div className="page-with-footer">
+                <Cart cart={cart} increaseQuantity={increaseQuantity} decreaseQuantity={decreaseQuantity} removeFromCart={removeFromCart} />
+                <Footer />
+              </div>
+            )} />
+          </Route>
+        ))}
+        {["/", "/products", "/products/:id", "/about", "/payment", "/shipping", "/privacy-policy", "/terms-of-use", "/cart", "/checkout"].map((path) => (
+          <Route key={path} path={path} element={<Navigate to={
+            localizedPath(location.pathname, preferredLanguage) + location.search + location.hash
+          } replace />} />
+        ))}
         <Route
           path="/admin"
           element={
@@ -179,9 +222,22 @@ function App() {
             )
           }
         />
+        <Route
+          path="/admin/content"
+          element={adminToken ? (
+            <AdminStoreContent
+              adminToken={adminToken}
+              onAuthError={handleAdminLogout}
+              status={storeContentStatus}
+              onUpdate={(update) => setStoreContent((current) => ({ ...current, ...update }))}
+            />
+          ) : (
+            <Navigate to="/admin/login" replace />
+          )}
+        />
 
         <Route
-          path="/mple-syrtari-27"
+          path="/admin/login"
           element={
             adminToken ? (
               <Navigate to="/admin" replace />
@@ -204,8 +260,10 @@ function App() {
             )
           }
         />
+        <Route path="*" element={<main className="about-page"><h1>{language === "el" ? "Η σελίδα δεν βρέθηκε" : "Page not found"}</h1></main>} />
       </Routes>
-    </BrowserRouter>
+    </StoreContentContext.Provider>
+    </LanguageContext.Provider>
   );
 }
 

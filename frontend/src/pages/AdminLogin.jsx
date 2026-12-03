@@ -1,8 +1,10 @@
+import { useLanguage } from "../language";
 import "./AdminLogin.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function AdminLogin({ onLogin }) {
+  const { t } = useLanguage();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -17,7 +19,7 @@ function AdminLogin({ onLogin }) {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/admin/login", {
+      const response = await fetch("/api/admin/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -45,12 +47,12 @@ function AdminLogin({ onLogin }) {
 
   return (
     <div className="admin-login">
-      <h1>Admin Login</h1>
+      <h1>{t("Admin Login")}</h1>
 
       <form onSubmit={handleSubmit}>
         <input
           type="text"
-          placeholder="Username"
+          placeholder={t("Username")}
           value={username}
           onChange={(event) => setUsername(event.target.value)}
           required
@@ -58,18 +60,18 @@ function AdminLogin({ onLogin }) {
 
         <input
           type="password"
-          placeholder="Password"
+          placeholder={t("Password")}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           required
         />
 
         <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Logging in..." : "Login"}
+          {isSubmitting ? t("Logging in...") : t("Login")}
         </button>
       </form>
 
-      {error && <p>{error}</p>}
+      {error && <p>{t(error)}</p>}
     </div>
   );
 }

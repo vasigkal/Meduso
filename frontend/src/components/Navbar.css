@@ -1,4 +1,5 @@
 .navbar {
+  --navbar-item-gap: 20px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   grid-template-areas: "links brand admin";
@@ -27,7 +28,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 12px var(--navbar-item-gap);
   min-width: 0;
 }
 
@@ -41,53 +42,66 @@
   font-size: 1rem;
 }
 
-.navbar a {
-  color: var(--brand-black);
-  text-decoration: none;
+.navbar-signed-in .navbar-admin > :is(a, button, span),
+.navbar-shopping {
+  white-space: nowrap;
 }
 
-.navbar .navbar-links a {
+.navbar-signed-in .navbar-admin > span {
+  max-width: 13rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar :is(.navbar-links a, .navbar-admin a, .navbar-admin button) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 1rem;
-  font-weight: 400;
+  font: inherit;
   color: var(--brand-rust);
+  text-decoration: none;
 }
 
-.navbar a:hover {
-  color: var(--brand-rust);
+.navbar :is(.navbar-links a, .navbar-admin a, .navbar-admin button):hover {
+  text-decoration: underline var(--brand-purple);
+  text-underline-offset: 4px;
 }
 
 .navbar .navbar-cart {
   padding: 10px 16px;
   border: 1px solid var(--brand-rust);
   border-radius: 6px;
-  color: var(--brand-rust);
 }
 
-.navbar-admin a {
-  display: inline-flex;
+.navbar .navbar-cart:hover {
+  border-color: var(--brand-purple);
+  text-decoration: none;
+}
+
+.navbar-shopping {
+  display: flex;
   align-items: center;
-  min-height: 44px;
+  gap: var(--navbar-item-gap);
+}
+
+.navbar-admin .navbar-language span {
+  color: inherit;
 }
 
 .navbar-admin span {
   overflow-wrap: anywhere;
+  color: var(--brand-purple);
+}
+
+.navbar .navbar-admin-link[aria-current="page"] {
+  color: var(--brand-purple);
 }
 
 .navbar-admin button {
-  min-height: 44px;
-  padding: 10px 16px;
+  padding: 0;
   border: none;
-  border-radius: 6px;
-  background: var(--brand-rust);
-  color: white;
+  background: transparent;
   cursor: pointer;
-}
-
-.navbar-admin button:hover {
-  background: var(--brand-black);
 }
 
 .navbar a:focus-visible,
@@ -114,6 +128,7 @@
 
 @media (max-width: 480px) {
   .navbar {
+    --navbar-item-gap: 16px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "brand"
@@ -128,6 +143,20 @@
   }
 
   .navbar-links {
-    gap: 10px 16px;
+    row-gap: 10px;
+  }
+}
+
+@media (481px <= width <= 2040px) {
+  .navbar-signed-in {
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-areas:
+      "brand brand"
+      "links admin";
+  }
+
+  .navbar-signed-in .navbar-links,
+  .navbar-signed-in .navbar-admin {
+    align-self: start;
   }
 }

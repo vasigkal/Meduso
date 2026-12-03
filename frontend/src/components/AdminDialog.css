@@ -1,0 +1,55 @@
+.admin-dialog {
+  width: min(460px, calc(100% - 32px));
+  padding: clamp(20px, 5vw, 32px);
+  border: 1px solid var(--brand-purple);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--brand-purple);
+  overflow-wrap: anywhere;
+}
+
+.admin-dialog::backdrop {
+  background: color-mix(in srgb, var(--brand-purple) 45%, transparent);
+}
+
+.admin-dialog h2 {
+  margin: 0 0 12px;
+}
+
+.admin-dialog p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.admin-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.admin-dialog .admin-dialog-actions button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--brand-purple);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--brand-purple);
+  cursor: pointer;
+}
+
+.admin-dialog .admin-dialog-actions .admin-dialog-danger {
+  border-color: var(--brand-rust);
+  background: var(--brand-rust);
+  color: var(--surface);
+}
+
+.admin-dialog button:focus-visible {
+  outline: 2px solid var(--brand-purple);
+  outline-offset: 3px;
+}
+
+.admin-dialog button:disabled {
+  opacity: .6;
+  cursor: wait;
+}

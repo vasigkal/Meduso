@@ -1,12 +1,16 @@
+import { useLanguage } from "../language";
 import "./AdminOrders.css";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
 function AdminOrders({ adminToken, onAuthError }) {
+  const { t, language } = useLanguage();
+  const [params] = useSearchParams();
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState("");
-  const [statusFilter, setStatusFilter] = useState("All");
-  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState(["Pending", "Processing", "Shipped", "Completed", "Cancelled"].includes(params.get("status")) ? params.get("status") : "All");
+  const [searchTerm, setSearchTerm] = useState(params.get("order") || "");
   const [sortOrder, setSortOrder] = useState("newest");
   const [currentPage, setCurrentPage] = useState(1);
   const ordersPerPage = 5;
@@ -14,7 +18,7 @@ function AdminOrders({ adminToken, onAuthError }) {
   useEffect(() => {
     async function fetchOrders() {
       try {
-        const response = await fetch("http://localhost:5000/api/orders", {
+        const response = await fetch("/api/orders", {
           headers: {
             Authorization: `Bearer ${adminToken}`,
           },
@@ -42,7 +46,7 @@ function AdminOrders({ adminToken, onAuthError }) {
   async function updateStatus(orderId, newStatus) {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/orders/${orderId}/status`,
+        `/api/orders/${orderId}/status`,
         {
           method: "PATCH",
           headers: {
@@ -128,11 +132,11 @@ function AdminOrders({ adminToken, onAuthError }) {
 
   return (
     <div className="admin-orders">
-      <h1>Orders</h1>
+      <span className="admin-eyebrow">{t("MEDUSO / ΔΙΑΧΕΙΡΙΣΗ")}</span><h1>{t("Παραγγελίες")}</h1><p className="admin-intro">{t("Βρες και διαχειρίσου τις παραγγελίες σου.")}</p>
       <input
         className="order-search"
         type="text"
-        placeholder="Search by order ID, customer, or email..."
+        placeholder={t("Αναζήτηση με αριθμό, πελάτη ή email…")} aria-label={t("Αναζήτηση παραγγελιών")}
         value={searchTerm}
         onChange={(event) => {
           setSearchTerm(event.target.value);
@@ -144,13 +148,11 @@ function AdminOrders({ adminToken, onAuthError }) {
           className="clear-search-button"
           type="button"
           onClick={() => setSearchTerm("")}
-        >
-          Clear search
-        </button>
+        >{t("Καθαρισμός αναζήτησης")}</button>
       )}
       <div className="order-filter">
         <label htmlFor="status-filter">
-          <strong>Filter by status: </strong>
+          <strong>{t("Κατάσταση:")}{" "}</strong>
         </label>
 
         <select
@@ -161,23 +163,20 @@ function AdminOrders({ adminToken, onAuthError }) {
             setCurrentPage(1);
           }}
         >
-          <option value="All">All ({statusCounts.All})</option>
-          <option value="Pending">Pending ({statusCounts.Pending})</option>
-          <option value="Processing">
-            Processing ({statusCounts.Processing})
+          <option value="All">{t("Όλες")} ({statusCounts.All})</option>
+          <option value="Pending">{t("Νέες")} ({statusCounts.Pending})</option>
+          <option value="Processing">{t("Σε προετοιμασία")} ({statusCounts.Processing})
           </option>
-          <option value="Shipped">Shipped ({statusCounts.Shipped})</option>
-          <option value="Completed">
-            Completed ({statusCounts.Completed})
+          <option value="Shipped">{t("Απεσταλμένες")} ({statusCounts.Shipped})</option>
+          <option value="Completed">{t("Ολοκληρωμένες")} ({statusCounts.Completed})
           </option>
-          <option value="Cancelled">
-            Cancelled ({statusCounts.Cancelled})
+          <option value="Cancelled">{t("Ακυρωμένες")} ({statusCounts.Cancelled})
           </option>
         </select>
       </div>
       <div className="order-sort">
         <label htmlFor="order-sort">
-          <strong>Sort: </strong>
+          <strong>{t("Ταξινόμηση:")}{" "}</strong>
         </label>
 
         <select
@@ -188,14 +187,14 @@ function AdminOrders({ adminToken, onAuthError }) {
             setCurrentPage(1);
           }}
         >
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
+          <option value="newest">{t("Πιο πρόσφατες πρώτα")}</option>
+          <option value="oldest">{t("Παλαιότερες πρώτα")}</option>
         </select>
       </div>
-      {error && <p>{error}</p>}
+      {error && <p>{t(error)}</p>}
 
       {orders.length === 0 && !error ? (
-        <p>No orders found.</p>
+        <p>{t("Δεν υπάρχουν παραγγελίες.")}</p>
       ) : filteredOrders.length === 0 ? (
         <p>
           {normalizedSearch
@@ -205,9 +204,9 @@ function AdminOrders({ adminToken, onAuthError }) {
       ) : (
         paginatedOrders.map((order) => (
           <div className="order-card" key={order.id}>
-            <h2>Order #{order.id}</h2>
+            <h2>{t("Παραγγελία #")}{order.id}</h2>
             <label>
-              <strong>Status: </strong>
+              <strong>{t("Κατάσταση:")}{" "}</strong>
 
               <select
                 className={`status-select status-${order.status.toLowerCase()}`}
@@ -215,41 +214,51 @@ function AdminOrders({ adminToken, onAuthError }) {
                 onChange={(event) => updateStatus(order.id, event.target.value)}
                 disabled={order.status === "Cancelled"}
               >
-                <option value="Pending">Pending</option>
-                <option value="Processing">Processing</option>
-                <option value="Shipped">Shipped</option>
-                <option value="Completed">Completed</option>
-                <option value="Cancelled">Cancelled</option>
+                <option value="Pending">{t("Νέα")}</option>
+                <option value="Processing">{t("Σε προετοιμασία")}</option>
+                <option value="Shipped">{t("Απεστάλη")}</option>
+                <option value="Completed">{t("Ολοκληρώθηκε")}</option>
+                <option value="Cancelled">{t("Ακυρώθηκε")}</option>
               </select>
             </label>
             <p>
-              <strong>Customer:</strong> {order.name}
+              <strong>{t("Πελάτης:")}</strong> {order.name}
             </p>
             <p>
               <strong>Email:</strong> {order.email}
             </p>
             <p>
-              <strong>Phone:</strong> {order.phone}
+              <strong>{t("Τηλέφωνο:")}</strong> {order.phone}
             </p>
             <p>
-              <strong>Address:</strong> {order.address}, {order.city},{" "}
+              <strong>{order.checkout_details?.delivery_method === "pickup" ? t("Παραλαβή:") : t("Διεύθυνση:")}</strong>{" "}
+              {order.checkout_details?.pickup_location && `${order.checkout_details.pickup_location} · `}
+              {order.address}, {order.city},{" "}
               {order.postal_code}
             </p>
+            {order.checkout_details?.billing_address && (
+              <p>
+                <strong>{t("Διεύθυνση χρέωσης:")}</strong>{" "}
+                {order.checkout_details.billing_address.address},{" "}
+                {order.checkout_details.billing_address.city},{" "}
+                {order.checkout_details.billing_address.postal_code}
+              </p>
+            )}
             <p>
-              <strong>Date:</strong>{" "}
-              {new Date(order.created_at).toLocaleString()}
+              <strong>{t("Ημερομηνία:")}</strong>{" "}
+              {new Date(order.created_at).toLocaleString(language)}
             </p>
 
-            <h3>Products</h3>
+            <h3>{t("Προϊόντα")}</h3>
 
             {order.items.map((item) => (
-              <p key={item.product_id}>
+              <p key={item.id}>
                 {item.product_name} × {item.quantity} — €
                 {(item.price * item.quantity).toFixed(2)}
               </p>
             ))}
 
-            <h3>Total: €{order.total.toFixed(2)}</h3>
+            <h3>{t("Σύνολο: €")}{order.total.toFixed(2)}</h3>
           </div>
         ))
       )}
@@ -265,21 +274,16 @@ function AdminOrders({ adminToken, onAuthError }) {
             type="button"
             onClick={() => setCurrentPage((page) => page - 1)}
             disabled={currentPage === 1}
-          >
-            Previous
-          </button>
+          >{t("Προηγούμενη")}</button>
 
-          <span>
-            Page {currentPage} of {totalPages}
+          <span>{t("Σελίδα")} {currentPage} {t("από")} {totalPages}
           </span>
 
           <button
             type="button"
             onClick={() => setCurrentPage((page) => page + 1)}
             disabled={currentPage === totalPages}
-          >
-            Next
-          </button>
+          >{t("Επόμενη")}</button>
         </div>
       )}
     </div>

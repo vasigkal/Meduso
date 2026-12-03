@@ -7,6 +7,8 @@ class Product(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     description = db.Column(db.String(500))
+    name_el = db.Column(db.String(100))
+    description_el = db.Column(db.String(500))
     price = db.Column(db.Float, nullable=False)
     category = db.Column(db.String(50))
     image = db.Column(db.String(300))
@@ -18,6 +20,22 @@ class Product(db.Model):
     server_default="1",
 )
 
+class RetiredProductId(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+
+class StoreCategory(db.Model):
+    key = db.Column(db.String(150), primary_key=True)
+    name = db.Column(db.String(50), nullable=False)
+    name_el = db.Column(db.String(50))
+    is_hidden = db.Column(db.Boolean, nullable=False, default=False, server_default="0")
+
+
+class StoreContent(db.Model):
+    section = db.Column(db.String(50), primary_key=True)
+    content = db.Column(db.JSON, nullable=False)
+
+
 class Order(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
@@ -26,6 +44,7 @@ class Order(db.Model):
     address = db.Column(db.String(200), nullable=False)
     city = db.Column(db.String(100), nullable=False)
     postal_code = db.Column(db.String(20), nullable=False)
+    checkout_details = db.Column(db.JSON, nullable=True)
     total = db.Column(db.Float, nullable=False)
     status = db.Column(
     db.String(30),
@@ -51,9 +70,10 @@ class OrderItem(db.Model):
     )
     product_id = db.Column(
         db.Integer,
-        db.ForeignKey("product.id"),
-        nullable=False,
+        db.ForeignKey("product.id", ondelete="SET NULL"),
+        nullable=True,
     )
+    product_name = db.Column(db.String(100))
     quantity = db.Column(db.Integer, nullable=False)
     price = db.Column(db.Float, nullable=False)
     product = db.relationship("Product")
